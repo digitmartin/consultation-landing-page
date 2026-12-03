@@ -12,6 +12,10 @@
 2. Import that repository in Vercel.
 3. Keep the detected Next.js settings and deploy.
 
-## Before going live
+## Email notifications
 
-The current form is a design-preview submission only. It redirects to `/thank-you`, but no leads are stored. Connect a form backend before sending traffic. Add a Vimeo URL to `app/thank-you/page.tsx` if a video should appear.
+The consultation form emails both the business and the person submitting the form. Configure these environment variables locally in `.env.local` and in your deployment provider (for example, Vercel): `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `BUSINESS_EMAIL`, and `EMAIL_FROM`. Copy `.env.example` as the starting point.
+
+For Gmail SMTP, turn on 2-Step Verification and create a Google App Password. Use that 16-character app password for `SMTP_PASS`; Gmail will not accept your normal account password. Set `BUSINESS_EMAIL` to the Gmail inbox that should receive new consultation requests and set `EMAIL_FROM` to that same Gmail address.
+
+After deployment, submit a test request using an email address you can access. The form shows an error and stays on the page if either message cannot be sent, rather than falsely showing the thank-you page.
