@@ -1,8 +1,7 @@
 import { Header } from "@/components/Header";
 
 const WHATSAPP_URL = "https://wa.me/9779817349252?text=Hi%2C%20I%20just%20submitted%20the%20form%20for%20the%20Free%20Digital%20Marketing%20Consultation.%20I%27d%20like%20to%20know%20the%20next%20steps.";
-// TODO: Add the Vimeo URL here and render its responsive iframe when supplied.
-const VIMEO_URL = "";
+const YOUTUBE_URL = "https://www.youtube-nocookie.com/embed/lIfafWRcsW8?rel=0";
 
 export default function ThankYouPage() {
   return (
@@ -19,8 +18,10 @@ export default function ThankYouPage() {
               <li className="flex gap-3"><span className="text-primary-light">02</span><span>Message us on WhatsApp so we can confirm your call.</span></li>
             </ul>
           </div>
-          {VIMEO_URL ? <div className="mt-8 aspect-video overflow-hidden rounded-2xl"><iframe className="h-full w-full" src={VIMEO_URL} title="Digital Martin" allow="fullscreen" /></div> : null}
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#25D366] px-6 py-3 font-bold text-[#06150c] transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-surface">Message Us on WhatsApp</a>
+          <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl shadow-black/30">
+            <iframe className="aspect-video w-full" src={YOUTUBE_URL} title="What happens next with your consultation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+          </div>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-[#06150c] shadow-lg shadow-[#25D366]/20 transition hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-surface"><span aria-hidden="true">◔</span>Message Us on WhatsApp</a>
         </div>
       </section>
     </main>
